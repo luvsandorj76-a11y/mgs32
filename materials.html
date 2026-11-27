@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Материал — МГС 32</title>
+<meta name="description" content="МГС 32-ийн багш нарын хичээлийн материалын сан.">
+<meta name="theme-color" content="#2BB5D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="МГС 32">
+<meta property="og:title" content="Материал — МГС 32">
+<meta property="og:description" content="МГС 32-ийн багш нарын хичээлийн материалын сан.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mgs-theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('mgs-lang');if(l==='en'||l==='mn')document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="site-header"></div>
+
+<section class="view active" id="view-materials">
+  <div class="wrap">
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px">
+      <div><div class="eyebrow" data-i18n="eyebrow_materials">САН</div><h2 data-i18n="materials_h">Хичээлийн материал</h2></div>
+      <button class="btn yellow sm" id="mat-add-btn" onclick="openMaterialModal()" data-i18n="add_material" hidden>+ Материал нэмэх</button>
+    </div>
+    <div class="toolbar">
+      <div class="search"><input id="mat-search" type="search" aria-label="Search" placeholder="Гарчиг, багшийн нэрээр хайх..." oninput="renderMaterials()" data-i18n-ph="search_ph"></div>
+      <select id="mat-filter-subject" onchange="renderMaterials()"></select>
+      <select id="mat-filter-grade" onchange="renderMaterials()"></select>
+    </div>
+    <div class="grid cols-3" id="materials-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<div class="modal-bg" id="mat-modal-bg" style="display:none">
+  <div class="modal">
+    <h3 id="mat-modal-title" data-i18n="add_material_title">Материал нэмэх</h3>
+    <form onsubmit="return saveMaterial(event)">
+      <div class="field"><label data-i18n="f_title">Гарчиг</label><input id="m-title" required></div>
+      <div class="field"><label data-i18n="f_subject">Хичээл</label><select id="m-subject"></select></div>
+      <div class="field"><label data-i18n="f_grade">Анги</label><select id="m-grade"></select></div>
+      <div class="field"><label data-i18n="f_link">Материалын холбоос (Google Drive, YouTube г.м.)</label><input id="m-link" type="url" placeholder="https://..."></div>
+      <div class="field"><label data-i18n="f_desc_opt">Товч тайлбар (сонголттой)</label><textarea id="m-desc" maxlength="500"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" onclick="closeModal('mat-modal-bg')" data-i18n="cancel">Болих</button>
+        <button type="submit" class="btn primary" id="mat-save-btn" data-i18n="save">Хадгалах</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>window.PAGE='materials';</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

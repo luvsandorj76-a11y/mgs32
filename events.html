@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хуваарь — МГС 32</title>
+<meta name="description" content="МГС 32-ийн сургалт, эвент, нээлттэй хичээлийн хуваарь.">
+<meta name="theme-color" content="#2BB5D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="МГС 32">
+<meta property="og:title" content="Хуваарь — МГС 32">
+<meta property="og:description" content="МГС 32-ийн сургалт, эвент, нээлттэй хичээлийн хуваарь.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mgs-theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('mgs-lang');if(l==='en'||l==='mn')document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="site-header"></div>
+
+<section class="view active" id="view-events">
+  <div class="wrap">
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px">
+      <div><div class="eyebrow" data-i18n="eyebrow_events2">ХУВААРЬ</div><h2 data-i18n="events_h">Сургалт, эвент, нээлттэй хичээл</h2></div>
+      <button class="btn yellow sm" id="ev-add-btn" onclick="openEventModal()" data-i18n="add_event" hidden>+ Эвент нэмэх</button>
+    </div>
+    <div class="toolbar">
+      <input type="date" id="ev-filter-date" aria-label="Date" onchange="renderEvents()" style="padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface)">
+      <select id="ev-filter-type" onchange="renderEvents()"></select>
+      <button class="btn ghost sm" onclick="clearEventFilters()" data-i18n="clear_filter">Шүүлтүүр арилгах</button>
+    </div>
+    <div class="stack" id="events-list"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<div class="modal-bg" id="ev-modal-bg" style="display:none">
+  <div class="modal">
+    <h3 id="ev-modal-title" data-i18n="add_event_title">Эвент нэмэх</h3>
+    <form onsubmit="return saveEvent(event)">
+      <div class="field"><label data-i18n="f_title">Гарчиг</label><input id="e-title" required></div>
+      <div class="field"><label data-i18n="f_type">Төрөл</label><select id="e-type"></select></div>
+      <div class="field"><label data-i18n="f_date">Огноо</label><input id="e-date" type="date" required></div>
+      <div class="field"><label data-i18n="f_time">Цаг</label><input id="e-time" type="time"></div>
+      <div class="field"><label data-i18n="f_place">Байршил</label><input id="e-place"></div>
+      <div class="field"><label data-i18n="f_desc">Тайлбар</label><textarea id="e-desc"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" onclick="closeModal('ev-modal-bg')" data-i18n="cancel">Болих</button>
+        <button type="submit" class="btn primary" data-i18n="save">Хадгалах</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>window.PAGE='events';</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>МГС 32 Платформ</title>
+<meta name="description" content="МГС 32-ийн багш нарын хамтын сан: материал, хуваарь, арга зүй, нэвтрэлт, дүнгийн систем.">
+<meta name="theme-color" content="#2BB5D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="МГС 32">
+<meta property="og:title" content="МГС 32 Платформ">
+<meta property="og:description" content="МГС 32-ийн багш нарын хамтын сан: материал, хуваарь, арга зүй, нэвтрэлт, дүнгийн систем.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mgs-theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('mgs-lang');if(l==='en'||l==='mn')document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="site-header"></div>
+
+<section class="view active" id="view-home">
+  <div class="wrap">
+    <div class="hero">
+      <img class="mark-xl fade-up" style="animation-delay:.02s" src="logo.jpg" alt="МГС 32 лого">
+      <h1 class="fade-up" style="animation-delay:.08s" data-i18n="hero_title">Багш нарын хамтын сан</h1>
+      <p class="lead fade-up" style="animation-delay:.16s" data-i18n="hero_lead">МГС 32-ийн багш нар хичээлийн материал хуваалцаж, сургалтын хуваарь үзэж, арга зүйн зөвлөгөө авах нэгдсэн орон зай.</p>
+      <div class="cta-row fade-up" style="animation-delay:.24s">
+        <a class="btn primary" href="materials.html" data-i18n="hero_cta1">Материал үзэх</a>
+        <a class="btn ghost" href="login.html" data-i18n="hero_cta2">Нэвтрэх / Бүртгүүлэх</a>
+      </div>
+    </div>
+
+    <div class="card fade-up" id="seed-banner" hidden style="margin:22px 0; display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; border-style:dashed">
+      <div><b data-i18n="seed_title">Анхны тохиргоо</b><p style="margin:2px 0 0; font-size:13px; color:var(--ink-dim)" data-i18n="seed_desc">Өгөгдлийн сан хоосон байна. Жишээ материал, эвент, зөвлөгөө болон 24 ангийн сурагчийн жагсаалтыг нэг товчоор үүсгэнэ үү.</p></div>
+      <button class="btn yellow sm" id="seed-btn" onclick="seedDemoData()" data-i18n="seed_btn">Жишээ өгөгдөл үүсгэх</button>
+    </div>
+
+    <div class="stat-row fade-up" style="animation-delay:.3s">
+      <div class="stat"><div class="n mono" id="stat-materials">—</div><div class="l" data-i18n="stat_materials">Хичээлийн материал</div></div>
+      <div class="stat"><div class="n mono" id="stat-teachers">—</div><div class="l" data-i18n="stat_teachers">Бүртгэлтэй багш</div></div>
+      <div class="stat"><div class="n mono" id="stat-events">—</div><div class="l" data-i18n="stat_events">Ойрын эвент</div></div>
+      <div class="stat"><div class="n mono" id="stat-students">—</div><div class="l" data-i18n="stat_students">Суралцагч</div></div>
+    </div>
+
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="eyebrow_latest">ШИНЭ</div>
+      <h2 data-i18n="latest_materials_h">Сүүлд нэмэгдсэн материал</h2>
+    </div>
+    <div class="grid cols-3" id="home-materials"></div>
+    <div style="text-align:center; margin-top:14px"><a class="btn ghost sm" href="materials.html" data-i18n="see_all_materials">Бүх материал үзэх →</a></div>
+
+    <div class="section-head" style="margin-top:36px">
+      <div class="eyebrow" data-i18n="eyebrow_events">ОЙРХОН</div>
+      <h2 data-i18n="upcoming_events_h">Ойрын эвентүүд</h2>
+    </div>
+    <div class="grid cols-2" id="home-events"></div>
+
+    <div class="section-head" style="margin-top:36px">
+      <div class="eyebrow" data-i18n="eyebrow_tips">АРГА ЗҮЙ</div>
+      <h2 data-i18n="tips_h">Санал болгох зөвлөгөө</h2>
+    </div>
+    <div class="grid cols-2" id="home-tips"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script>window.PAGE='home';</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

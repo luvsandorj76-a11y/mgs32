@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арга зүй — МГС 32</title>
+<meta name="description" content="МГС 32-ийн багш нарт зориулсан арга зүйн зөвлөгөө.">
+<meta name="theme-color" content="#2BB5D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="МГС 32">
+<meta property="og:title" content="Арга зүй — МГС 32">
+<meta property="og:description" content="МГС 32-ийн багш нарт зориулсан арга зүйн зөвлөгөө.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<script>try{var t=localStorage.getItem('mgs-theme');if(t)document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('mgs-lang');if(l==='en'||l==='mn')document.documentElement.lang=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="site-header"></div>
+
+<section class="view active" id="view-tips">
+  <div class="wrap">
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px">
+      <div><div class="eyebrow" data-i18n="eyebrow_tips2">АРГА ЗҮЙ</div><h2 data-i18n="tips_h2">Арга зүйн зөвлөгөө</h2></div>
+      <button class="btn yellow sm" id="tip-add-btn" onclick="openTipModal()" data-i18n="add_tip" hidden>+ Зөвлөгөө нэмэх</button>
+    </div>
+    <div class="grid cols-2" id="tips-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<div class="modal-bg" id="tip-modal-bg" style="display:none">
+  <div class="modal">
+    <h3 id="tip-modal-title" data-i18n="add_tip_title">Зөвлөгөө нэмэх</h3>
+    <form onsubmit="return saveTip(event)">
+      <div class="field"><label data-i18n="f_title">Гарчиг</label><input id="tp-title" required></div>
+      <div class="field"><label data-i18n="f_excerpt">Товч агуулга</label><input id="tp-excerpt" required></div>
+      <div class="field"><label data-i18n="f_body">Бүтэн агуулга</label><textarea id="tp-body" required></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" onclick="closeModal('tip-modal-bg')" data-i18n="cancel">Болих</button>
+        <button type="submit" class="btn primary" data-i18n="save">Хадгалах</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal-bg" id="tip-view-bg" style="display:none">
+  <div class="modal">
+    <h3 id="tip-view-title">—</h3>
+    <p style="font-size:11.5px; color:var(--ink-dim)" id="tip-view-meta">—</p>
+    <p class="tip-body" id="tip-view-body">—</p>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeModal('tip-view-bg')" data-i18n="close">Хаах</button></div>
+  </div>
+</div>
+
+<script>window.PAGE='tips';</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
